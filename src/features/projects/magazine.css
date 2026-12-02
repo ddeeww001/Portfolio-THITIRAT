@@ -1,0 +1,328 @@
+/* ─────────────────────────────────────────────────────────────
+   Magazine layout for the project list ("Featured work" issue).
+   Reading rules: one column of text per story, max ~62 characters a line, body ≥ 16px,
+   captions ≥ 14px, no text over images, every story reads top → bottom, left → right.
+   Colours are the site's existing tokens only.
+   ───────────────────────────────────────────────────────────── */
+
+/* Masthead */
+.mag-masthead {
+  max-width: 1200px;
+  margin: 0 auto 48px;
+  text-align: left;
+}
+
+.mag-masthead__rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.mag-masthead__rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.mag-masthead__rule span:last-child {
+  order: 3; /* count sits after the line */
+}
+
+.mag-masthead__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  color: #ffffff;
+}
+
+.mag-masthead__deck {
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0 0 32px;
+}
+
+.mag-masthead__tools {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.mag-masthead__tools .interactive-search-box {
+  margin: 0;
+  width: min(100%, 560px);
+}
+
+.mag-masthead__tools .filter-container {
+  justify-content: flex-start;
+  margin: 0;
+}
+
+/* The issue: a 2-column grid; feature / left / right stories span both columns */
+.mag-issue {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 4vw, 56px);
+  row-gap: clamp(48px, 7vw, 88px);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* A story: no box, just a top rule like a magazine page section */
+.story.project-card {
+  display: grid;
+  gap: 24px;
+  padding: 28px 0 0;
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 0;
+  background: transparent;
+  min-width: 0;
+}
+
+.story--feature,
+.story--left,
+.story--right {
+  grid-column: 1 / -1;
+}
+
+/* Eyebrow: big number + kicker */
+.story__eyebrow {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.story__no {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.85);
+}
+
+.story__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-purple-soft, #c9a7ff);
+}
+
+.story__title.project-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  line-height: 1.12;
+  margin: 0;
+  color: #ffffff;
+  max-width: 24ch;
+}
+
+.story--feature .story__title.project-card__title {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  max-width: 22ch;
+}
+
+.story--half .story__title.project-card__title {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+/* Figure + caption (caption always BELOW the image) */
+.story__figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.story__media.project-card__thumb {
+  width: 100%;
+  max-width: none;
+  border-radius: 6px;
+  aspect-ratio: 16 / 10;
+}
+
+.story--feature .story__media.project-card__thumb {
+  aspect-ratio: 21 / 9;
+}
+
+.story--half .story__media.project-card__thumb {
+  aspect-ratio: 4 / 3;
+}
+
+.story__caption {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  padding-left: 12px;
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Text column */
+.story__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.story__standfirst.project-card__desc {
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: 62ch;
+  margin: 0;
+  display: block; /* no line clamp: a standfirst is read in full */
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+
+.story__byline.project-card__role {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.story__byline-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.story__byline-label::after {
+  content: ' —';
+}
+
+.story__more.btn {
+  align-self: flex-start;
+}
+
+/* Feature spread: standfirst | byline+tags+button | pull quote */
+.story__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(20px, 3vw, 40px);
+  align-items: start;
+}
+
+.story__col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.story__quote {
+  margin: 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid #ffffff;
+}
+
+.story__quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+  line-height: 1.45;
+  color: #ffffff;
+}
+
+.story__quote-label {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Side-by-side stories: image 7/12, text 5/12 */
+.story--left,
+.story--right {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: clamp(24px, 4vw, 56px);
+  align-items: start;
+}
+
+.story--right .story__figure {
+  order: 2;
+}
+
+/* Tablet & phone: everything stacks — image, then text */
+@media (max-width: 900px) {
+  .story__columns {
+    grid-template-columns: 1fr;
+  }
+
+  .story--left,
+  .story--right {
+    grid-template-columns: 1fr;
+  }
+
+  .story--right .story__figure {
+    order: 0;
+  }
+
+  .story--feature .story__media.project-card__thumb {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 700px) {
+  .mag-issue {
+    grid-template-columns: 1fr;
+  }
+
+  .story--half {
+    grid-column: 1 / -1;
+  }
+
+  .story__title.project-card__title,
+  .story--feature .story__title.project-card__title {
+    max-width: none;
+  }
+}
+
+/* Readability floor: nothing in a story is smaller than 14px */
+.story .project-card__thumb-hint {
+  font-size: 0.875rem;
+}
+
+/* Thai: break only between phrases (spaces), never inside a word like "โปเก|มอน", and give
+   stacked vowels / tone marks room so lines don't touch. */
+:lang(th) .story__title.project-card__title,
+:lang(th) .mag-masthead__title {
+  word-break: keep-all;
+  overflow-wrap: anywhere; /* safety net: a very long phrase may still wrap rather than overflow */
+  line-height: 1.3;
+}
+
+:lang(th) .story__standfirst.project-card__desc,
+:lang(th) .story__quote p {
+  line-height: 1.8;
+}

@@ -9,3 +9,4 @@ To use a file: move (or copy) it into `public/` and reference it from the code.
 |---|---|
 | `picture/profile.jpg` | Old profile photo (replaced by `public/picture/02.jpg`) |
 | `certify_LifeLongLearning/Logical Resoning.pdf` | Duplicate of `Logical Reasoning.pdf` (misspelled name, not referenced) |
+| `picture/hero-cloud.webp` | Scan-line cloud bank that sat beside the hero portrait (removed from the page; regenerate with `scripts/make-hero-cloud.py`) |

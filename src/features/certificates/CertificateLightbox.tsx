@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { CertificateItem } from './certificatesData';
 import { useImageLoader } from '../../shared/hooks/useImageLoader';
+import { useT } from '../../shared/i18n/language';
 
 interface CertificateLightboxProps {
   cert: CertificateItem | null;
@@ -13,6 +14,7 @@ interface CertificateLightboxProps {
  */
 export const CertificateLightbox = ({ cert, onClose }: CertificateLightboxProps) => {
   const status = useImageLoader(cert?.preview);
+  const t = useT().certs;
 
   useEffect(() => {
     if (!cert) return;
@@ -30,7 +32,7 @@ export const CertificateLightbox = ({ cert, onClose }: CertificateLightboxProps)
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true" aria-label={cert.title}>
       <div className="modal-card cert-viewer" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close certificate">
+        <button className="modal-close-btn" onClick={onClose} aria-label={t.close}>
           ✕
         </button>
 
@@ -41,18 +43,18 @@ export const CertificateLightbox = ({ cert, onClose }: CertificateLightboxProps)
           href={cert.file}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Open full PDF: ${cert.title}`}
+          aria-label={t.openPdf(cert.title)}
           aria-busy={status === 'loading'}
         >
           {status === 'loading' && <span className="cert-viewer__skeleton skeleton-box" aria-hidden="true" />}
           {status === 'error' ? (
-            <span className="cert-viewer__fallback">Preview unavailable — click to open the PDF</span>
+            <span className="cert-viewer__fallback">{t.unavailable}</span>
           ) : (
             <img src={cert.preview} alt={`Certificate: ${cert.title}`} decoding="async" />
           )}
         </a>
 
-        <p className="cert-viewer__hint">Click the certificate to open the full PDF</p>
+        <p className="cert-viewer__hint">{t.viewerHint}</p>
       </div>
     </div>
   );

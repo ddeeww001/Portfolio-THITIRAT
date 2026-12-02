@@ -147,3 +147,40 @@ html {
 }
 
 /* Made with Bob */
+/* Footer contact icons (features/contact/ContactSection.tsx → ContactLinks) */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-links__btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.contact-links__btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* keyboard users still see where they are */
+.contact-links__btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+  .contact-links {
+    justify-content: center;
+  }
+}

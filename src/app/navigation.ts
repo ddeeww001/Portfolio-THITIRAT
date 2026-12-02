@@ -2,7 +2,7 @@
 import { playClickSound } from '../shared/lib/SoundEffects';
 import { hasContactChannels } from '../features/profile/profileData';
 
-export type SectionId = 'home' | 'services' | 'experience' | 'profile' | 'certificates' | 'faq' | 'contact';
+export type SectionId = 'home' | 'services' | 'experience' | 'profile' | 'certificates' | 'contact';
 
 /** The Contact section hides itself when there is no way to contact (see profileData), so its links go too. */
 export const contactAvailable = hasContactChannels;
@@ -13,7 +13,6 @@ const allNavItems: { id: SectionId; label: string }[] = [
   { id: 'experience', label: 'Project' },
   { id: 'profile', label: 'About' },
   { id: 'certificates', label: 'Certificates' },
-  { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ];
 

@@ -44,11 +44,13 @@ interface FilterTabsProps {
   options: readonly string[];
   active: string;
   onSelect: (option: string) => void;
+  /** Text to show for each option (e.g. a translation). The option value itself is what gets selected. */
+  labels?: Record<string, string>;
   style?: CSSProperties;
   buttonStyle?: CSSProperties;
 }
 
-export const FilterTabs = ({ options, active, onSelect, style, buttonStyle }: FilterTabsProps) => (
+export const FilterTabs = ({ options, active, onSelect, labels, style, buttonStyle }: FilterTabsProps) => (
   <div className="filter-container" style={style}>
     {options.map((option) => (
       <button
@@ -62,7 +64,7 @@ export const FilterTabs = ({ options, active, onSelect, style, buttonStyle }: Fi
         onMouseEnter={playHoverSound}
         style={buttonStyle}
       >
-        {option}
+        {labels?.[option] ?? option}
       </button>
     ))}
   </div>

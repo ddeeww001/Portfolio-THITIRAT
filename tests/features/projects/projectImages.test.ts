@@ -25,12 +25,22 @@ describe('project images (card image + SEE MORE gallery)', () => {
     expect(withImage('CM CRAFT MAP')).toBe('/projects/cm-craft-map-hero.webp');
     expect(withImage('ETHChaingmai')).toBe('/projects/ethchiangmai-reliefmesh-cover.webp');
     expect(withImage('YOUNG DEV HACKATHON')).toBe('/projects/young-dev-hackathon.webp');
-    expect(withImage('CAMT open house')).toBe('/projects/camt-web3-club-booth.webp');
+    expect(withImage('CAMT open house')).toBe('/projects/web3-booklet-cover.webp'); // the booklet this project designed
+    expect(withImage('PokéTrade')).toBe('/projects/poketrade-collection.webp');
+    expect(withImage('FOUND&FOUND')).toBe('/projects/found-and-found-mascot.webp');
   });
 
   it('every project has a local cover, so no card calls the slow external screenshot API', () => {
     const noCover = projectsDatabase.filter((p) => !(p.image ?? p.gallery?.[0]?.src)).map((p) => p.title);
     expect(noCover).toEqual([]);
+  });
+
+  it('every Thai translation lines up with the English (same number of details and captions)', () => {
+    for (const p of projectsDatabase) {
+      if (!p.th) continue;
+      if (p.th.details) expect(p.th.details.length, p.title).toBe(p.details.length);
+      if (p.th.captions) expect(p.th.captions.length, p.title).toBe(p.gallery?.length ?? 0);
+    }
   });
 
   it('every gallery image has a caption', () => {

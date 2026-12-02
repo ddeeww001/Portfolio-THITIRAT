@@ -1,10 +1,13 @@
-import { useState } from 'react';
-import { projectsDatabase, type ProjectData } from './projectsData';
+import { useCallback, useMemo, useState } from 'react';
+import { localizeProject, projectsDatabase, type ProjectData } from './projectsData';
 import { ProjectModal } from './ProjectModal';
 import { ProjectCard } from './ProjectCard';
+import { storyLayouts } from './storyLayouts';
 import { ALL_FILTER, useFilteredList } from '../../shared/hooks/useFilteredList';
 import { EmptyState, FilterTabs, SearchBox } from '../../shared/components/ListControls';
+import { useLanguage, useT } from '../../shared/i18n/language';
 import './experience.css';
+import './magazine.css';
 
 const FILTERS = [ALL_FILTER, 'Hackathon', 'Design', 'Frontend', 'UX/UI'];
 
@@ -18,59 +21,61 @@ const matchesSearch = (project: ProjectData, q: string) =>
   project.details.some((d) => d.toLowerCase().includes(q));
 
 function ShowExperience() {
-  const list = useFilteredList({ items: projectsDatabase, matchesFilter, matchesSearch });
-  const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
+  const { lang } = useLanguage();
+  const t = useT().work;
+  // Project text in the current language; search runs on what the reader sees.
+  const items = useMemo(() => projectsDatabase.map((p) => localizeProject(p, lang)), [lang]);
+  const list = useFilteredList({ items, matchesFilter, matchesSearch });
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const selectedProject = items.find((p) => p.id === selectedId) ?? null;
+  const closeModal = useCallback(() => setSelectedId(null), []);
+  const layouts = storyLayouts(list.filtered.length);
 
   return (
     <div className="experience-presentation-wrapper">
-      <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-        <h2
-          style={{
-            fontSize: 'clamp(1.75rem, 5vw, 3.8rem)',
-            fontFamily: 'var(--font-display)',
-            fontWeight: 800,
-            lineHeight: 1.1,
-            letterSpacing: '-0.02em',
-            marginBottom: '16px',
-            wordBreak: 'break-word',
-            overflowWrap: 'break-word',
-          }}
-        >
-          FEATURED WORK .
-        </h2>
-        <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto 28px', fontSize: '1.05rem', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
-          Explore past projects, open-source works, design systems, and client interfaces built with precision.
+      {/* Masthead */}
+      <header className="mag-masthead">
+        <p className="mag-masthead__rule">
+          <span>{t.kicker}</span>
+          <span>{t.count(list.filtered.length)}</span>
         </p>
+        <h2 className="mag-masthead__title">{t.title}</h2>
+        <p className="mag-masthead__deck">{t.lead}</p>
 
-        <SearchBox
-          value={list.query}
-          placeholder="Search projects by title, stack, or tags..."
-          busy={list.isUpdating}
-          onChange={list.setQuery}
-          onClear={list.clearQuery}
-        />
-
-      </div>
-
-      <FilterTabs options={FILTERS} active={list.activeFilter} onSelect={list.selectFilter} />
+        <div className="mag-masthead__tools">
+          <SearchBox
+            value={list.query}
+            placeholder={t.search}
+            busy={list.isUpdating}
+            onChange={list.setQuery}
+            onClear={list.clearQuery}
+          />
+          <FilterTabs options={FILTERS} active={list.activeFilter} onSelect={list.selectFilter} labels={t.filters} />
+        </div>
+      </header>
 
       {list.filtered.length === 0 ? (
         <EmptyState
-          title="No matching projects found"
-          message={<>No projects matched your search query &quot;{list.query}&quot; under &quot;{list.activeFilter}&quot; filter.</>}
-          resetLabel="Reset Filters ⟳"
+          title={t.emptyTitle}
+          message={t.emptyMessage(list.query, t.filters[list.activeFilter] ?? list.activeFilter)}
+          resetLabel={t.reset}
           onReset={list.reset}
         />
       ) : (
-        /* Every project uses the wide layout: image left, details right (stacks on narrow screens) */
-        <div className="projects-list">
-          {list.filtered.map((project) => (
-            <ProjectCard key={project.id} project={project} onQuickView={setSelectedProject} layout="featured" />
+        <div className="mag-issue projects-list">
+          {list.filtered.map((project, i) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={i}
+              layout={layouts[i]}
+              onQuickView={(p) => setSelectedId(p.id)}
+            />
           ))}
         </div>
       )}
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      <ProjectModal project={selectedProject} onClose={closeModal} />
     </div>
   );
 }

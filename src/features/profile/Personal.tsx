@@ -3,6 +3,7 @@ import type { ProfileData } from './profileData';
 import { PROFILE_IMAGE as profileImg } from '../../shared/constants';
 import { playHoverSound } from '../../shared/lib/SoundEffects';
 import { GitHubSection } from '../github/GitHubSection';
+import { useT } from '../../shared/i18n/language';
 import './profile.css';
 
 const techIcons: { [key: string]: string } = {
@@ -24,6 +25,7 @@ const toolIcons: { [key: string]: string } = {
 
 export const Profile = ({ data }: { data: ProfileData }) => {
   const [avatarLoaded, setAvatarLoaded] = useState(false);
+  const t = useT().about;
   return (
     <div className="profile-page-wrapper" style={{ maxWidth: '1200px', margin: '0 auto', width: '100%', position: 'relative', zIndex: 2 }}>
       {/* Section Header */}
@@ -37,11 +39,10 @@ export const Profile = ({ data }: { data: ProfileData }) => {
             letterSpacing: '-0.02em',
             color: '#ffffff',
             marginTop: '12px',
-            wordBreak: 'break-word',
             overflowWrap: 'break-word',
           }}
         >
-          ABOUT ME & CAPABILITIES .
+          {t.title}
         </h2>
       </div>
 
@@ -100,7 +101,7 @@ export const Profile = ({ data }: { data: ProfileData }) => {
             </h3>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center', marginBottom: '24px' }}>
-              {data.role.map((role, idx) => (
+              {t.roles.map((role, idx) => (
                 <span
                   key={idx}
                   style={{
@@ -120,16 +121,16 @@ export const Profile = ({ data }: { data: ProfileData }) => {
             </div>
 
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6, marginBottom: '28px' }}>
-              {data.introduce}
+              {t.introduce}
             </p>
           </div>
 
           <div style={{ width: '100%', borderTop: '1px solid var(--border-subtle)', paddingTop: '20px', textAlign: 'left' }}>
             <h4 style={{ fontSize: '0.85rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)', marginBottom: '12px' }}>
-              LANGUAGE FLUENCY
+              {t.languagesTitle}
             </h4>
             <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              {data.languages.map((lang, idx) => (
+              {t.languages.map((lang, idx) => (
                 <div
                   key={idx}
                   style={{
@@ -158,7 +159,7 @@ export const Profile = ({ data }: { data: ProfileData }) => {
             }}
           >
             <h3 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-display)', marginBottom: '20px', color: 'var(--text-primary)' }}>
-              Design Tools & Software
+              {t.tools}
             </h3>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
@@ -201,7 +202,7 @@ export const Profile = ({ data }: { data: ProfileData }) => {
             }}
           >
             <h3 style={{ fontSize: '1.35rem', fontFamily: 'var(--font-display)', marginBottom: '20px', color: 'var(--text-primary)' }}>
-              Core Languages & Technologies
+              {t.tech}
             </h3>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>

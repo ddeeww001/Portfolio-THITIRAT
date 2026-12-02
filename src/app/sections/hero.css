@@ -19,7 +19,7 @@
 .hero-name-block {
   position: relative;
   display: inline-block;
-  margin: 0 0 28px;
+  margin: 0 0 36px;
   padding-top: 1.9em; /* room for the badge (em of the badge-size text below) */
   font-size: 1rem;
   color: #ffffff;
@@ -53,14 +53,8 @@
   font-size: clamp(0.95rem, 1.6vw, 1.2rem);
   color: var(--text-secondary);
   max-width: 560px;
-  margin: 0 0 36px;
-  line-height: 1.6;
-}
-
-.hero-layout__actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+  margin: 0;
+  line-height: 1.85;
 }
 
 /* Portrait: soft glow behind the cut-out so it reads on the night sky */
@@ -81,45 +75,14 @@
   pointer-events: none;
 }
 
-/* ── Engraved scan-line clouds beside the portrait ──
-   The image is a complete cloud (closed on every side, bulky on its left, tapering right); the
-   right-hand one is mirrored. Sizes keep each cloud fully on screen with a gap to the edge, so it is
-   never cut off. They stay perfectly still until the page scrolls; then:
-     translate → scroll-out driven by --hero-scroll (0 → 1, set by useScrollProgressVar)
-     scale     → mirroring of the right-hand cloud */
-.hero-cloud {
-  position: absolute;
-  z-index: 2; /* IN FRONT of the portrait (.hero-layout is z-index 1) */
-  bottom: 3%;
-  height: auto;
-  pointer-events: none;
-  user-select: none;
-  opacity: calc(0.7 * (1 - var(--hero-scroll, 0)));
-  will-change: translate, opacity;
-}
-
-.hero-cloud--right {
-  right: 2vw;
-  width: min(44vw, 760px);
-  scale: -1 1;
-  translate: calc(var(--hero-scroll, 0) * 50vw) 0;
-}
-
-.hero-cloud--left {
-  display: none; /* desktop: right side only */
-  left: 2vw;
-  width: 44vw;
-  translate: calc(var(--hero-scroll, 0) * -50vw) 0;
-}
-
 .hero-layout {
-  position: relative; /* so its z-index lifts the text + portrait above the clouds */
+  position: relative;
 }
 
 .hero-layout__photo img {
   position: relative;
   z-index: 1;
-  /* fade the portrait out from the bottom up, so it rises out of the cloud bank */
+  /* fade the portrait out from the bottom up */
   -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 55%);
   mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.35) 22%, #000 55%);
   display: block;
@@ -145,27 +108,9 @@
     margin-right: auto;
   }
 
-  .hero-layout__actions {
-    justify-content: center;
-  }
-
   .hero-layout__photo img {
     height: clamp(280px, 48vh, 420px);
   }
 
   /* narrow screens: a bank on each side, rolling in towards the portrait */
-  /* narrow screens: a large cloud on each side of the portrait (same size as before), rolling in
-     from the screen edges */
-  .hero-cloud--left {
-    display: block;
-    left: -38vw;
-    width: 92vw;
-    bottom: 8%;
-  }
-
-  .hero-cloud--right {
-    right: -38vw;
-    width: 92vw;
-    bottom: 0;
-  }
 }

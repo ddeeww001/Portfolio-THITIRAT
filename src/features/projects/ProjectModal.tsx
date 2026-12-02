@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import type { ProjectData } from './projectsData';
+import { useT } from '../../shared/i18n/language';
 import './projectCard.css';
 
 interface ProjectModalProps {
@@ -8,6 +9,7 @@ interface ProjectModalProps {
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
+  const t = useT().work;
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -33,7 +35,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   return (
     <div className="modal-backdrop" onClick={onClose} role="dialog" aria-modal="true">
       <div className="modal-card" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
+        <button className="modal-close-btn" onClick={onClose} aria-label={t.closeModal}>
           ✕
         </button>
 
@@ -44,7 +46,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         )}
 
         <h2 className="modal-title">{project.title}</h2>
-        <div className="modal-date">✦ {project.date}</div>
+        {project.date && <div className="modal-date">✦ {project.date}</div>}
 
         {/* Screenshots from this project's own links / Drive files. Clicking a picture opens the
             project's main link (or the full image when the project has no link) — no extra buttons. */}
@@ -53,7 +55,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {project.gallery.map((shot) => (
               <figure key={shot.src} className="modal-gallery__item">
                 <a
-                  href={mainLink?.url ?? shot.src}
+                  href={shot.href ?? mainLink?.url ?? shot.src}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={mainLink ? `Open ${mainLink.label}: ${shot.caption}` : `Open full image: ${shot.caption}`}
@@ -67,18 +69,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         )}
 
         <div className="modal-role-box">
-          <strong>ROLE:</strong> {Array.isArray(project.role) ? project.role.join(', ') : project.role}
+          <strong>{t.modalRole}</strong> {Array.isArray(project.role) ? project.role.join(', ') : project.role}
         </div>
 
         <div style={{ marginBottom: '24px' }}>
           <h4 style={{ color: 'var(--text-primary)', marginBottom: '12px', fontSize: '1.1rem' }}>
-            Project Highlights & Key Contributions
+            {t.highlights}
           </h4>
           <ul className="modal-details-list">
             {project.details.map((detail, index) => {
               // "Problem: …", "Research: …" → bold label + text. details[0] is the summary
               // sentence (it may contain a colon, e.g. "Relief Mesh: …"), so it is never split.
-              const m = index > 0 ? detail.match(/^([A-Z][A-Za-z ]{1,20}):\s+(.*)$/) : null;
+              const m = index > 0 ? detail.match(/^([^:]{1,24}):\s+(.*)$/) /* works for Thai labels too */ : null;
               return (
                 <li key={index}>
                   {m ? (
@@ -97,7 +99,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
         {/* Extra links (the main one is already on the pictures) as plain text links, not buttons */}
         {otherLinks.length > 0 && (
           <p className="modal-text-links">
-            More:{' '}
+            {t.more}{' '}
             {otherLinks.map((item, index) => (
               <span key={item.url}>
                 {index > 0 && ' · '}

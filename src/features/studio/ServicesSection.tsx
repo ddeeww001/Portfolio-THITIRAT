@@ -1,47 +1,23 @@
 import React from 'react';
+import { PhraseText } from '../../shared/components/PhraseText';
 import { playHoverSound } from '../../shared/lib/SoundEffects';
+import { useT } from '../../shared/i18n/language';
 
-interface ServiceItem {
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  tools: string[];
-}
-
-const services: ServiceItem[] = [
-  {
-    number: '01',
-    title: 'UI/UX DESIGN',
-    subtitle: 'Figma & Design Systems',
-    description:
-      'Websites and apps, from first wireframe to pixel-final Figma. Creating intuitive, aesthetic interfaces built for seamless user experiences.',
-    tools: ['Figma', 'Canva', 'Affinity', 'User Flows', 'Wireframing'],
-  },
-  {
-    number: '02',
-    title: 'FRONTEND DEVELOPMENT',
-    subtitle: 'React, TypeScript & Vite',
-    description:
-      'Fast, responsive, animated web apps with modern component architecture. Building pixel-perfect frontend experiences with clean code.',
-    tools: ['React', 'TypeScript', 'JavaScript', 'HTML5/CSS3', 'Vite'],
-  },
-  {
-    number: '03',
-    title: 'PRODUCT ARCHITECTURE',
-    subtitle: 'Agile Strategy & Logic',
-    description:
-      'Turning complex requirements into structured digital solutions. Combining logical reasoning, agile thinking, and robust system design.',
-    tools: ['Java', 'Agile Thinking', 'Logical Reasoning', 'System Design', 'Git'],
-  },
+/** Tool names are product names, so they stay the same in both languages; text comes from i18n. */
+const TOOLS: string[][] = [
+  ['Figma', 'Canva', 'Affinity', 'User Flows', 'Wireframing'],
+  ['React', 'TypeScript', 'JavaScript', 'HTML5/CSS3', 'Vite'],
+  ['Java', 'Agile Thinking', 'Logical Reasoning', 'System Design', 'Git'],
 ];
 
 export const ServicesSection: React.FC = () => {
+  const t = useT().services;
+  const services = t.items.map((item, i) => ({ ...item, number: String(i + 1).padStart(2, '0'), tools: TOOLS[i] ?? [] }));
   return (
     <section id="services" className="section services-section">
       <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
         {/* Section Header */}
-        <div style={{ textAlign: 'left', marginBottom: '60px' }}>
+        <div style={{ textAlign: 'left', marginBottom: '72px' }}>
           <h2
             style={{
               fontSize: 'clamp(2.2rem, 5vw, 4rem)',
@@ -49,13 +25,13 @@ export const ServicesSection: React.FC = () => {
               fontWeight: 800,
               lineHeight: 1.05,
               letterSpacing: '-0.03em',
-              marginBottom: '16px',
+              marginBottom: '28px',
             }}
           >
-            WHAT I MAKE .
+            {t.title}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '640px', fontSize: '1.1rem', lineHeight: 1.6 }}>
-            Turning ideas into high-impact digital products. Every screen and line of code is crafted with purpose, precision, and performance.
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '640px', fontSize: '1.1rem', lineHeight: 1.85 }}>
+            <PhraseText text={t.lead} />
           </p>
         </div>
 
@@ -114,11 +90,11 @@ export const ServicesSection: React.FC = () => {
                   style={{
                     color: 'var(--text-secondary)',
                     fontSize: '0.98rem',
-                    lineHeight: 1.65,
+                    lineHeight: 1.8,
                     marginBottom: '28px',
                   }}
                 >
-                  {service.description}
+                  <PhraseText text={service.description} />
                 </p>
               </div>
 
