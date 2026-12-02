@@ -1,98 +1,51 @@
 import React from 'react';
-import { hasContactChannels, profileDatabase } from '../profile/profileData';
+import { profileDatabase } from '../profile/profileData';
 import { MailIcon, PhoneIcon } from '../../shared/components/ContactIcons';
 import { socialIcons } from './socialIcons';
+import { useT } from '../../shared/i18n/language';
 
-const iconButtonStyle: React.CSSProperties = {
-  width: '56px',
-  height: '56px',
-  display: 'inline-flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  background: 'rgba(255, 255, 255, 0.04)',
-  border: '1px solid var(--border-medium)',
-  borderRadius: 'var(--radius-full)',
-  color: '#ffffff',
-  textDecoration: 'none',
-  transition: 'all 0.3s ease',
-};
-
-export const ContactSection: React.FC = () => {
-  const { email, phone } = profileDatabase;
-
-  // Nothing to contact through: hide the whole section (no empty card).
-  if (!hasContactChannels) return null;
+/**
+ * Contact channels as a compact row of icon links (shown in the footer).
+ * Icons only — no email, phone or handle is printed as text.
+ */
+export const ContactLinks: React.FC = () => {
+  const { email, phone, socials } = profileDatabase;
+  const t = useT().contact;
 
   return (
-    <section id="contact" className="section contact-section" style={{ position: 'relative', width: '100%' }}>
-      <div style={{ maxWidth: '900px', margin: '0 auto', width: '100%' }}>
-        <div style={{ textAlign: 'center', marginBottom: '50px' }}>
-          <h2
-            style={{
-              fontSize: 'clamp(1.75rem, 5vw, 4rem)',
-              fontFamily: 'var(--font-display)',
-              fontWeight: 800,
-              lineHeight: 1.05,
-              letterSpacing: '-0.03em',
-              marginBottom: '16px',
-              color: '#ffffff',
-              marginTop: '12px',
-              wordBreak: 'break-word',
-              overflowWrap: 'break-word',
-            }}
-          >
-            GET IN TOUCH .
-          </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '620px', margin: '0 auto', fontSize: '1.1rem', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
-            Skip the form. Reach out directly via email, phone, or any of my active social platforms.
-          </p>
-        </div>
-
-        {/* Direct Personal Contact Card Container */}
-        <div
-          className="card-outline contact-card-container"
-          style={{
-            padding: 'clamp(24px, 5vw, 10px) clamp(16px, 4vw, 40px)',
-            display: 'flex',
-            flexDirection: 'column',
-            overflow: 'hidden',
-          }}
-        >
-          {/* Contact channels — icons only; email / phone / handles are never printed as text */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', justifyContent: 'center' }}>
-            {email && (
-              <a href={`mailto:${email}`} aria-label="Send email" title="Send email" style={iconButtonStyle} className="interactive-hover">
-                <MailIcon />
-              </a>
-            )}
-            {phone && (
-              <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} aria-label="Call" title="Call" style={iconButtonStyle} className="interactive-hover">
-                <PhoneIcon />
-              </a>
-            )}
-            {profileDatabase.socials.map((social) => {
-              const Icon = socialIcons[social.label];
-              const isGitHub = social.label === 'GitHub';
-              return (
-                <a
-                  key={social.label}
-                  href={social.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={isGitHub ? `GitHub: ${social.value}` : `Open ${social.label}`}
-                  title={social.label}
-                  style={isGitHub ? { ...iconButtonStyle, width: 'auto', padding: '0 18px', gap: '10px' } : iconButtonStyle}
-                  className="interactive-hover"
-                >
-                  {Icon ? <Icon /> : social.label}
-                  {/* GitHub username is the only social handle shown as text */}
-                  {isGitHub && <span style={{ fontSize: '0.95rem', fontWeight: 600 }}>{social.value}</span>}
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
+    <ul className="contact-links" aria-label={t.label}>
+      {email && (
+        <li>
+          <a className="contact-links__btn" href={`mailto:${email}`} aria-label={t.email} title={t.email}>
+            <MailIcon />
+          </a>
+        </li>
+      )}
+      {phone && (
+        <li>
+          <a className="contact-links__btn" href={`tel:${phone.replace(/[^\d+]/g, '')}`} aria-label={t.call} title={t.call}>
+            <PhoneIcon />
+          </a>
+        </li>
+      )}
+      {socials.map((social) => {
+        const Icon = socialIcons[social.label];
+        const isGitHub = social.label === 'GitHub';
+        return (
+          <li key={social.label}>
+            <a
+              className="contact-links__btn"
+              href={social.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={isGitHub ? `GitHub: ${social.value}` : t.open(social.label)}
+              title={social.label}
+            >
+              {Icon ? <Icon /> : social.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   );
 };

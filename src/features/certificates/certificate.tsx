@@ -7,9 +7,11 @@ import { EmptyState, FilterTabs, SearchBox } from '../../shared/components/ListC
 import { CERT_CATEGORIES, certMatchesCategory, certMatchesSearch, toCertificateItem, type CertificateItem } from './certificatesData';
 import { CertificateRow } from './CertificateRow';
 import { CertificateLightbox } from './CertificateLightbox';
+import { useT } from '../../shared/i18n/language';
 import './certificate.css';
 
 const Certificate = () => {
+  const t = useT().certs;
   const list = useFilteredList({
     items: profileDatabase.certifications,
     matchesFilter: certMatchesCategory,
@@ -36,19 +38,18 @@ const Certificate = () => {
               lineHeight: 1.1,
               letterSpacing: '-0.02em',
               marginBottom: '16px',
-              wordBreak: 'break-word',
               overflowWrap: 'break-word',
             }}
           >
-            CERTIFICATIONS & CREDENTIALS .
+            {t.title}
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto 28px', fontSize: '1.05rem', wordBreak: 'break-word', overflowWrap: 'break-word' }}>
-            Continuous infinite gallery of verified certificates from Lifelong Learning programs, design workshops, and agile technical domains.
+          <p style={{ color: 'var(--text-secondary)', maxWidth: '600px', margin: '0 auto 28px', fontSize: '1.05rem', overflowWrap: 'break-word' }}>
+            {t.lead}
           </p>
 
           <SearchBox
             value={list.query}
-            placeholder="Search certification title, topic, or domain..."
+            placeholder={t.search}
             busy={list.isUpdating}
             onChange={list.setQuery}
             onClear={list.clearQuery}
@@ -59,6 +60,7 @@ const Certificate = () => {
             options={CERT_CATEGORIES}
             active={list.activeFilter}
             onSelect={list.selectFilter}
+            labels={t.categories}
             style={{ marginBottom: '24px' }}
           />
         </div>
@@ -66,9 +68,9 @@ const Certificate = () => {
 
       {list.filtered.length === 0 ? (
         <EmptyState
-          title="No certificates found"
-          message={<>No certificates matched &quot;{list.query}&quot; under &quot;{list.activeFilter}&quot;.</>}
-          resetLabel="Reset Search ⟳"
+          title={t.emptyTitle}
+          message={t.emptyMessage(list.query, t.categories[list.activeFilter] ?? list.activeFilter)}
+          resetLabel={t.reset}
           onReset={list.reset}
         />
       ) : (
@@ -79,7 +81,7 @@ const Certificate = () => {
             className="cert-ticker__viewport"
             tabIndex={0}
             role="region"
-            aria-label="Certificates (scroll horizontally)"
+            aria-label={t.region}
           >
             <ul className="cert-ticker__track">
               {/* list rendered twice for a seamless loop; the copy is hidden from screen readers */}
@@ -96,11 +98,11 @@ const Certificate = () => {
           </div>
 
           <div className="cert-ticker__controls">
-            <button type="button" className="btn btn--glass btn--sm" onClick={() => scrollTicker(-1)} aria-label="Scroll certificates left">
+            <button type="button" className="btn btn--glass btn--sm" onClick={() => scrollTicker(-1)} aria-label={t.left}>
               ←
             </button>
-            <span className="cert-ticker__hint">Drag or scroll to browse</span>
-            <button type="button" className="btn btn--glass btn--sm" onClick={() => scrollTicker(1)} aria-label="Scroll certificates right">
+            <span className="cert-ticker__hint">{t.hint}</span>
+            <button type="button" className="btn btn--glass btn--sm" onClick={() => scrollTicker(1)} aria-label={t.right}>
               →
             </button>
           </div>

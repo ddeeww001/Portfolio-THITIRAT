@@ -8,6 +8,7 @@ import './app/styles/home.css';
 import './features/profile/profile.css';
 import './features/projects/experience.css';
 import App from './app/App.tsx'
+import { LanguageProvider } from './shared/i18n/LanguageProvider.tsx';
 import { initSecurityGuards } from './shared/lib/security.ts';
 import { ENV_CONFIG } from './config/env.ts';
 
@@ -16,6 +17,9 @@ initSecurityGuards({ selfXssWarning: ENV_CONFIG.enableSelfXssWarning });
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    {/* EN / TH switch for the whole page (toggle in the navbar) */}
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </StrictMode>,
 )

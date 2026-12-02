@@ -101,6 +101,49 @@
   gap: 10px;
 }
 
+/* EN | TH language switch (segmented pill) */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  gap: 2px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.lang-toggle__btn {
+  min-width: 34px;
+  min-height: 28px;
+  padding: 0 9px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.lang-toggle__btn:hover {
+  color: #ffffff;
+}
+
+.lang-toggle__btn.active {
+  background: #ffffff;
+  color: #0a0a0c;
+}
+
+.lang-toggle--compact .lang-toggle__btn {
+  min-width: 30px;
+  min-height: 26px;
+  padding: 0 7px;
+  font-size: 0.72rem;
+}
+
 /* Compact CTA so it never makes the bar taller than the avatar */
 .navbar-cta.btn {
   min-height: 36px;

@@ -107,8 +107,8 @@ describe('Missing values are hidden in the UI', () => {
 
   it('no phone in .env → no "Call" icon (email icon still shown)', async () => {
     vi.stubEnv('VITE_USER_PHONE', '');
-    const { ContactSection } = await import('../../src/features/contact/ContactSection');
-    render(createElement(ContactSection));
+    const { Footer } = await import('../../src/app/layout/Footer');
+    render(createElement(Footer));
     expect(screen.queryByRole('link', { name: 'Call' })).toBeNull();
     expect(screen.getByRole('link', { name: 'Send email' })).toBeTruthy();
   });
@@ -121,13 +121,13 @@ describe('Missing values are hidden in the UI', () => {
     }
   });
 
-  it('with no contact data at all, the Contact section and its nav link disappear', async () => {
+  it('with no contact data at all, the footer shows no contact icons and the nav link disappears', async () => {
     withProfile(EMPTY_PROFILE);
     vi.stubEnv('VITE_USER_PHONE', '');
-    const { ContactSection } = await import('../../src/features/contact/ContactSection');
+    const { Footer } = await import('../../src/app/layout/Footer');
     const { navItems, contactAvailable } = await import('../../src/app/navigation');
-    const { container } = render(createElement(ContactSection));
-    expect(container).toBeEmptyDOMElement();
+    const { container } = render(createElement(Footer));
+    expect(container.querySelector('.contact-links')).toBeNull();
     expect(contactAvailable).toBe(false);
     expect(navItems.map((i) => i.id)).not.toContain('contact');
   });

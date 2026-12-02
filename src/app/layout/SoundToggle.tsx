@@ -1,3 +1,5 @@
+import { useT } from '../../shared/i18n/language';
+
 interface SoundToggleProps {
   active: boolean;
   onToggle: () => void;
@@ -5,22 +7,25 @@ interface SoundToggleProps {
   compact?: boolean;
 }
 
-export const SoundToggle = ({ active, onToggle, compact = false }: SoundToggleProps) => (
-  <button
-    className={`sound-toggle-btn${compact ? ' mobile-sound-btn' : ''}`}
-    onClick={onToggle}
-    title="Toggle UI sound feedback"
-  >
-    <div className={`sound-waves ${active ? 'active' : ''}`}>
-      <div className="sound-bar" />
-      <div className="sound-bar" />
-      <div className="sound-bar" />
-      <div className="sound-bar" />
-    </div>
-    {compact ? (
-      <span className="mobile-sound-text">{active ? 'ON' : 'OFF'}</span>
-    ) : (
-      <span>{active ? 'AUDIO ON' : 'MUTED'}</span>
-    )}
-  </button>
-);
+export const SoundToggle = ({ active, onToggle, compact = false }: SoundToggleProps) => {
+  const t = useT().sound;
+  return (
+    <button
+      className={`sound-toggle-btn${compact ? ' mobile-sound-btn' : ''}`}
+      onClick={onToggle}
+      title={t.title}
+    >
+      <div className={`sound-waves ${active ? 'active' : ''}`}>
+        <div className="sound-bar" />
+        <div className="sound-bar" />
+        <div className="sound-bar" />
+        <div className="sound-bar" />
+      </div>
+      {compact ? (
+        <span className="mobile-sound-text">{active ? t.onShort : t.offShort}</span>
+      ) : (
+        <span>{active ? t.on : t.off}</span>
+      )}
+    </button>
+  );
+};

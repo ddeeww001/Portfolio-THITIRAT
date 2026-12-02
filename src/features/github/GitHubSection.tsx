@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { playClickSound, playHoverSound } from '../../shared/lib/SoundEffects';
 import { PUBLIC_PROFILE } from '../../config/profile';
 import { cachedJson } from '../../shared/lib/cachedFetch';
+import { useT } from '../../shared/i18n/language';
 
 const githubUsername = PUBLIC_PROFILE.githubUsername;
 const githubProfileUrl = PUBLIC_PROFILE.githubUrl || `https://github.com/${encodeURIComponent(githubUsername)}`;
@@ -31,6 +32,7 @@ interface GitHubRepo {
 export const GitHubSection: React.FC = () => (githubUsername ? <GitHubPanel /> : null);
 
 const GitHubPanel: React.FC = () => {
+  const t = useT().github;
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState(true);
@@ -96,38 +98,19 @@ const GitHubPanel: React.FC = () => {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-          <div
-            style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '50%',
-              background: 'rgba(255, 255, 255, 0.08)',
-              border: '1px solid var(--border-glow)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#ffffff',
-            }}
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-              <line x1="8" y1="21" x2="16" y2="21" />
-              <line x1="12" y1="17" x2="12" y2="21" />
-            </svg>
-          </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <h3 style={{ fontSize: '1.4rem', color: 'var(--text-primary)', fontFamily: 'var(--font-display)', margin: 0 }}>
-                Live GitHub Activity & Repos
+                {t.title}
               </h3>
               {justRefreshed && (
                 <span style={{ fontSize: '0.72rem', color: '#00ff88', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
-                  ✓ UPDATED
+                  {t.updated}
                 </span>
               )}
             </div>
             <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)', fontFamily: 'var(--font-mono)' }}>
-              AUTHENTIC CODE DATA • GITHUB.COM/{githubUsername.toUpperCase()}
+              {t.subtitle} • GITHUB.COM/{githubUsername.toUpperCase()}
             </span>
           </div>
         </div>
@@ -151,12 +134,12 @@ const GitHubPanel: React.FC = () => {
               gap: '6px',
               transition: 'all 0.3s ease',
             }}
-            title="Refresh latest GitHub data"
+            title={t.refreshTitle}
           >
             <span style={{ display: 'inline-block', transform: isRefreshing ? 'rotate(360deg)' : 'none', transition: 'transform 0.6s ease' }}>
               ⟳
             </span>
-            <span>{isRefreshing ? 'REFRESHING...' : 'REFRESH'}</span>
+            <span>{isRefreshing ? t.refreshing : t.refresh}</span>
           </button>
 
           <a
@@ -177,7 +160,7 @@ const GitHubPanel: React.FC = () => {
             }}
             className="interactive-hover"
           >
-            VIEW GITHUB PROFILE ↗
+            {t.viewProfile}
           </a>
         </div>
       </div>
@@ -230,8 +213,8 @@ const GitHubPanel: React.FC = () => {
       ) : error ? (
         <div style={{ padding: '20px', background: 'rgba(255, 99, 99, 0.1)', border: '1px solid #ff6363', borderRadius: 'var(--radius-md)', color: '#ff8888', fontSize: '0.9rem' }}>
           {/* Technical error details only in development; visitors get a plain message */}
-          {import.meta.env.DEV ? `Unable to load live GitHub data: ${error}.` : 'Live GitHub data is unavailable right now.'}{' '}
-          You can view the profile directly at{' '}
+          {import.meta.env.DEV ? `Unable to load live GitHub data: ${error}.` : t.unavailable}{' '}
+          {t.viewDirect}{' '}
           <a href={githubProfileUrl} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'underline' }}>
             github.com/{githubUsername}
           </a>.
@@ -249,9 +232,9 @@ const GitHubPanel: React.FC = () => {
               }}
             >
               {[
-                { value: user.public_repos, label: 'Public Repos' },
-                { value: user.followers, label: 'Followers' },
-                { value: new Date(user.created_at).getFullYear(), label: 'GitHub Member Since' },
+                { value: user.public_repos, label: t.publicRepos },
+                { value: user.followers, label: t.followers },
+                { value: new Date(user.created_at).getFullYear(), label: t.memberSince },
               ].map((stat) => (
                 /* Figma "Glass Stat" (17:39) */
                 <div key={stat.label} className="card-outline glass-stat">
@@ -264,7 +247,7 @@ const GitHubPanel: React.FC = () => {
 
           {/* Repos Grid */}
           <h4 style={{ fontSize: '1rem', color: 'var(--text-primary)', marginBottom: '16px', fontFamily: 'var(--font-heading)' }}>
-            Recent Public Repositories
+            {t.recentRepos}
           </h4>
 
           <div
@@ -305,7 +288,7 @@ const GitHubPanel: React.FC = () => {
                     )}
                   </div>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: '16px' }}>
-                    {repo.description || 'Public GitHub project repository.'}
+                    {repo.description || t.defaultRepo}
                   </p>
                 </div>
 

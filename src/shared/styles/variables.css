@@ -46,10 +46,12 @@
   --bg-card-hover: var(--trionn-card-hover);
 
   /* Typography (Figma v2: Righteous for display/headings, Inconsolata for everything else) */
-  --font-display: 'Righteous', 'Inconsolata', sans-serif;
-  --font-heading: 'Righteous', 'Inconsolata', sans-serif;
-  --font-body: 'Inconsolata', ui-monospace, monospace;
-  --font-mono: 'Inconsolata', ui-monospace, monospace;
+  /* Thai fallbacks: Kanit (headings) / IBM Plex Sans Thai (text) cover only the Thai range,
+     so English keeps Righteous / Inconsolata (see fonts.css). */
+  --font-display: 'Righteous', 'Kanit', 'Inconsolata', sans-serif;
+  --font-heading: 'Righteous', 'Kanit', 'Inconsolata', sans-serif;
+  --font-body: 'Inconsolata', 'IBM Plex Sans Thai', ui-monospace, monospace;
+  --font-mono: 'Inconsolata', 'IBM Plex Sans Thai', ui-monospace, monospace;
 
   /* Text Colors (High Contrast Monochrome) */
   --text-primary: #ffffff;       /* Crisp white */
@@ -157,3 +159,22 @@ a {
   color: inherit;
   text-decoration: none;
 }
+/* Thai text: wrap only at the spaces between phrases, never inside a word ("มาส|คอต").
+   overflow-wrap is a safety net for a phrase longer than the line. */
+:lang(th) p,
+:lang(th) h1,
+:lang(th) h2,
+:lang(th) h3 {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* <PhraseText>: each phrase is an inline-block, so it moves to the next line as one piece
+   (no "มาส|คอต" splits). If a phrase is wider than the whole line (narrow columns, phones),
+   max-width lets it wrap inside itself instead of spilling over neighbouring text. */
+.phrase {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+

@@ -6,12 +6,16 @@ import { navItems, scrollToSection, type SectionId } from '../navigation';
 import { useActiveSection } from '../useActiveSection';
 import { NavIcon } from './NavIcon';
 import { SoundToggle } from './SoundToggle';
+import { LanguageToggle } from './LanguageToggle';
+import { useT } from '../../shared/i18n/language';
 
 const MOBILE_BREAKPOINT = 850;
 const firstName = profileDatabase.name.split(' ')[0] ?? '';
 
 export const Navbar = () => {
   const activeSection = useActiveSection();
+  const t = useT();
+  const label = (id: SectionId) => t.nav[id];
   const [soundActive, setSoundActive] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -77,13 +81,14 @@ export const Navbar = () => {
                 aria-current={activeSection === item.id ? 'true' : undefined}
                 onMouseEnter={playHoverSound}
               >
-                {item.label}
+                {label(item.id)}
               </button>
             ))}
           </div>
 
-          {/* Desktop actions: sound toggle + primary CTA (Figma: LET'S TALK →) */}
+          {/* Desktop actions: language switch + sound toggle */}
           <div className="navbar-actions">
+            <LanguageToggle />
             <SoundToggle active={soundActive} onToggle={toggleSound} />
             {/* <button className="btn btn--primary navbar-cta" onClick={() => handleNavClick('contact')} onMouseEnter={playHoverSound}>
               LET&apos;S TALK <span aria-hidden="true">→</span>
@@ -92,6 +97,7 @@ export const Navbar = () => {
 
           {/* Mobile Controls */}
           <div className="navbar-mobile-controls">
+            <LanguageToggle compact />
             <SoundToggle active={soundActive} onToggle={toggleSound} compact />
             <button
               className={`navbar-mobile-dropdown-btn ${mobileMenuOpen ? 'open' : ''}`}
@@ -100,7 +106,7 @@ export const Navbar = () => {
               aria-label="Toggle navigation menu"
               aria-expanded={mobileMenuOpen}
             >
-              <span className="navbar-dropdown-current-label">{currentActiveItem.label}</span>
+              <span className="navbar-dropdown-current-label">{label(currentActiveItem.id)}</span>
               <svg
                 className={`navbar-dropdown-chevron ${mobileMenuOpen ? 'rotated' : ''}`}
                 width="14"
@@ -135,7 +141,7 @@ export const Navbar = () => {
                       <span className="navbar-dropdown-item-icon">
                         <NavIcon id={item.id} />
                       </span>
-                      <span className="navbar-dropdown-item-text">{item.label}</span>
+                      <span className="navbar-dropdown-item-text">{label(item.id)}</span>
                     </span>
                     {isActive && <span className="navbar-dropdown-active-dot" />}
                   </button>

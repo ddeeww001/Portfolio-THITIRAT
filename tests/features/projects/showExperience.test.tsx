@@ -1,6 +1,8 @@
 import { render, screen, fireEvent, act, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import ShowExperience from '../../../src/features/projects/showExperience';
+import { storyLayouts } from '../../../src/features/projects/storyLayouts';
+import { projectsDatabase } from '../../../src/features/projects/projectsData';
 
 describe('ShowExperience Component (Frontend Test Suite)', () => {
   beforeEach(() => {
@@ -62,13 +64,51 @@ describe('ShowExperience Component (Frontend Test Suite)', () => {
     vi.useRealTimers();
   });
 
-  it('shows every project as a wide card (image left, details right), newest first', () => {
+  it('lays the projects out like a magazine: feature → left → right → two halves, repeating', () => {
     const { container } = render(<ShowExperience />);
-    const cards = container.querySelectorAll('.project-card');
-    expect(cards.length).toBeGreaterThan(1);
-    cards.forEach((card) => expect(card).toHaveClass('project-card--featured'));
-    expect(container.querySelectorAll('.project-card--vertical')).toHaveLength(0);
-    expect(cards[0].textContent).toMatch(/FRESHMEN GAMES 2026/); // newest: 20 Sep 2026
+    const stories = [...container.querySelectorAll('article.project-card.story')];
+    expect(stories.length).toBe(projectsDatabase.length);
+    const layouts = stories.map((s) => [...s.classList].find((c) => c.startsWith('story--')));
+    expect(layouts.slice(0, 5)).toEqual(['story--feature', 'story--left', 'story--right', 'story--half', 'story--half']);
+    expect(layouts[5]).toBe('story--feature');
+    // numbered like magazine stories, title is a heading, image caption sits under the picture
+    expect(stories[0].querySelector('.story__no')?.textContent).toBe('01');
+    expect(stories[0].querySelector('h3')).not.toBeNull();
+    expect(stories[0].querySelector('figure .story__caption')).not.toBeNull();
+    // the feature spread pulls a quote from the story
+    expect(stories[0].querySelector('.story__quote')).not.toBeNull();
+  });
+
+  it('a lone half story at the end becomes a side-by-side story (no half-empty row)', () => {
+    expect(storyLayouts(4)).toEqual(['feature', 'left', 'right', 'left']);
+    expect(storyLayouts(5)).toEqual(['feature', 'left', 'right', 'half', 'half']);
+    expect(storyLayouts(9)).toEqual(['feature', 'left', 'right', 'half', 'half', 'feature', 'left', 'right', 'left']);
+  });
+
+  it('new projects: PokéTrade (UX/UI + Frontend) and FOUND&FOUND mascot are listed', () => {
+    render(<ShowExperience />);
+    const poke = screen.getByRole('heading', { name: /PokéTrade/ }).closest('article')!;
+    expect(poke.textContent).toContain('UX/UI Designer • Frontend Developer');
+    expect(poke.querySelector('a.project-card__thumb--link')?.getAttribute('href')).toMatch(/^https:\/\/www\.figma\.com\/design\/tqLNaPKZTzfDiZ7a9vruDh/);
+    const found = screen.getByRole('heading', { name: /FOUND&FOUND/ }).closest('article')!;
+    expect(found.textContent).toMatch(/YUNA/);
+    expect(found.querySelector('a.project-card__thumb--link')?.getAttribute('href')).toContain('1U__sCSId32JupdGr2l_DYZZeR5miaL6m');
+  });
+
+  it('Design templates: the card picture opens the DARK template; in SEE MORE each picture opens its own theme', () => {
+    const DARK = 'https://canva.link/y17pvr42brtzaw0';
+    const templates = projectsDatabase.find((p) => p.title === 'Design templates')!;
+    expect(templates.link[0]).toEqual({ label: '— DARK TEAM', url: DARK });
+
+    render(<ShowExperience />);
+    const card = screen.getByRole('heading', { name: 'Design templates' }).closest('article')!;
+    expect(card.querySelector('a.project-card__thumb--link')?.getAttribute('href')).toBe(DARK);
+    expect(card.querySelector('img')?.getAttribute('src')).toBe('/projects/design-templates-dark.webp');
+
+    fireEvent.click(within(card).getByRole('button', { name: 'SEE MORE' }));
+    const links = [...screen.getByRole('dialog').querySelectorAll('.modal-gallery a')].map((a) => a.getAttribute('href'));
+    expect(links[0]).toBe(DARK); // dark picture → dark template
+    expect(links[1]).toContain('DAG-MThjO7s'); // light picture → light template
   });
 
   it('lists the CM Craft Map project with its UX/UI role and live link', () => {
